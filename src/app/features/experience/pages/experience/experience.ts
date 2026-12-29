@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import { ExperienceContent } from '../../components/experience-content/experience-content';
 
 @Component({
   selector: 'app-experience',
-  imports: [],
+  imports: [
+    ExperienceContent
+  ],
   templateUrl: './experience.html',
   styleUrl: './experience.scss',
 })

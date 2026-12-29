@@ -1,0 +1,67 @@
+
+<section class="experience">
+  <div class="experience__container">
+
+    <div class="experience__header">
+      <p class="experience__label">
+        Experiência
+      </p>
+
+      <h2 class="experience__title">
+        Minha trajetória profissional.
+      </h2>
+
+      <p class="experience__description">
+        Experiências que contribuíram para minha evolução
+        profissional e técnica no desenvolvimento de software.
+      </p>
+    </div>
+
+    <div class="experience__content">
+
+      @for (experience of experiences(); track experience.id) {
+        <article class="experience__item">
+
+          <div class="experience__timeline">
+            <span class="experience__date">
+              {{ experience.startDate }} — {{ experience.endDate }}
+            </span>
+          </div>
+
+          <div class="experience__item-content">
+
+            <h3 class="experience__role">
+              {{ experience.role }}
+            </h3>
+
+            <p class="experience__company">
+              {{ experience.company }}
+            </p>
+
+            <p class="experience__item-description">
+              {{ experience.description }}
+            </p>
+
+            @if (experience.activities?.length) {
+              <ul class="experience__activities">
+                @for (activity of experience.activities; track $index) {
+                  <li>{{ activity }}</li>
+                }
+              </ul>
+            }
+
+            @if (experience.technologies?.length) {
+              <div class="experience__technologies">
+                @for (technology of experience.technologies; track technology) {
+                  <span>{{ technology }}</span>
+                }
+              </div>
+            }
+
+          </div>
+        </article>
+      }
+
+    </div>
+  </div>
+</section>
