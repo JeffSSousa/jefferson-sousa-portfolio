@@ -2,17 +2,17 @@
 <header class="header">
   <nav class="header__navbar">
 
-    <a href="#inicio" class="header__logo" (click)="closeMenu()">
+    <a routerLink="/" class="header__logo" (click)="closeMenu()">
       Jefferson Sousa
     </a>
 
     <div class="header__nav-links">
-      <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#skills">Skills</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#formacao">Formação</a>
+      <a routerLink="/">Início</a>
+      <a routerLink="/sobre">Sobre</a>
+      <a routerLink="/skills">Skills</a>
+      <a routerLink="/projetos">Projetos</a>
+      <a routerLink="/experiencia">Experiência</a>
+      <a routerLink="/formacao">Formação</a>
     </div>
 
     <div class="header__actions">
@@ -44,13 +44,13 @@
     [class.active]="menuOpen()"
   >
     <div class="header__mobile-links">
-      <a href="#inicio" (click)="closeMenu()">Início</a>
-      <a href="#sobre" (click)="closeMenu()">Sobre</a>
-      <a href="#skills" (click)="closeMenu()">Skills</a>
-      <a href="#projetos" (click)="closeMenu()">Projetos</a>
-      <a href="#experiencia" (click)="closeMenu()">Experiência</a>
-      <a href="#formacao" (click)="closeMenu()">Formação</a>
-      <a href="#contato" (click)="closeMenu()">Contato</a>
+      <a routerLink="/home" (click)="closeMenu()">Início</a>
+      <a routerLink="/about" (click)="closeMenu()">Sobre</a>
+      <a routerLink="/skills" (click)="closeMenu()">Skills</a>
+      <a routerLink="/projects" (click)="closeMenu()">Projetos</a>
+      <a routerLink="/experience" (click)="closeMenu()">Experiência</a>
+      <a routerLink="/education" (click)="closeMenu()">Formação</a>
+      <a routerLink="/contact" (click)="closeMenu()">Contato</a>
     </div>
 
     <div class="header__mobile-actions">
