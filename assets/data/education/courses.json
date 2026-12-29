@@ -1,52 +1,47 @@
 [
     {
         "id": 1,
-        "name": "Linguagem de Programação Java - Avançado",
-        "institution": "Fundação Bradesco",
-        "completionDate": "08/2023",
-        "logo": "assets/images/educations/courses/fundacao-bradesco.png",
-        "description": "Aprofundamento em Java, programação orientada a objetos, lógica de programação e desenvolvimento de interfaces com JavaFX.",
-        "technologies": [
-            "Java",
-            "Lógica de Programação",
-            "POO",
-            "Interfaces",
-            "JavaFX"
-        ]
+        "name": "Spring Boot Expert: JPA, REST, JWT, OAuth2 com Docker e AWS",
+        "institution": "Udemy",
+        "completionDate": "2026",
+        "logo": "assets/images/educations/courses/udemy.png",
+        "description": "Curso avançado de desenvolvimento backend com Spring Boot, persistência, segurança, conteinerização e implantação em nuvem.",
+        "technologies": ["Spring Boot", "JPA", "REST", "JWT", "OAuth2", "Docker", "AWS"]
     },
     {
         "id": 2,
-        "name": "Java Completo: Programação Orientada a Objetos",
-        "institution": "Udemy",
-        "completionDate": "10/2025",
-        "logo": "assets/images/educations/courses/udemy.png",
-        "description": "Formação abrangente em Java, abordando programação orientada a objetos, desenvolvimento web com Spring e integração com diferentes bancos de dados.",
-        "technologies": [
-            "Java",
-            "POO",
-            "Spring Boot",
-            "Spring Data JPA",
-            "Spring MVC",
-            "Lambda",
-            "JDBC",
-            "MySQL",
-            "MongoDB",
-            "PostgreSQL",
-            "MVC"
-        ]
+        "name": "AWS General Immersion Day",
+        "institution": "Amazon Web Services",
+        "completionDate": "2026",
+        "logo": "assets/images/educations/certifications/AWS-CLF-02.png",
+        "description": "Imersão em fundamentos e serviços da AWS, com visão prática sobre cloud computing e arquitetura em nuvem.",
+        "technologies": ["AWS", "Cloud Computing"]
     },
     {
         "id": 3,
-        "name": "Bootcamp Universia & Santander - IA Generativa",
+        "name": "Bootcamp Santander Universia - Fundamentos de IA Generativa",
         "institution": "DIO",
-        "completionDate": "10/2025",
+        "completionDate": "2025",
         "logo": "assets/images/educations/courses/dio.png",
-        "description": "Bootcamp focado em inteligência artificial generativa, engenharia de prompts e aplicação de modelos de linguagem e agentes de IA no contexto corporativo.",
-        "technologies": [
-            "LLMs",
-            "IA Generativa",
-            "Engenharia de Prompt",
-            "Agentes de IA"
-        ]
+        "description": "Bootcamp sobre inteligência artificial generativa, engenharia de prompts e aplicação de modelos de linguagem.",
+        "technologies": ["IA Generativa", "LLMs", "Engenharia de Prompt"]
+    },
+    {
+        "id": 4,
+        "name": "Java Completo com foco em aplicações Web e JDBC",
+        "institution": "Udemy",
+        "completionDate": "2025",
+        "logo": "assets/images/educations/courses/udemy.png",
+        "description": "Formação em Java e desenvolvimento de aplicações web, incluindo persistência, JDBC e integração com bancos de dados.",
+        "technologies": ["Java", "JDBC", "POO", "Spring", "MySQL"]
+    },
+    {
+        "id": 5,
+        "name": "Linguagem de Programação Java - Avançado",
+        "institution": "Fundação Bradesco",
+        "completionDate": "2023",
+        "logo": "assets/images/educations/courses/fundacao-bradesco.png",
+        "description": "Aprofundamento em Java, programação orientada a objetos, lógica de programação e desenvolvimento de interfaces.",
+        "technologies": ["Java", "Lógica de Programação", "POO", "JavaFX"]
     }
 ]

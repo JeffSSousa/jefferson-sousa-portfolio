@@ -5,10 +5,10 @@
         "course": "Sistemas de Informação",
         "degree": "Bacharelado",
         "startDate": "2025",
-        "endDate": "2028",
+        "endDate": "2027",
         "status": "Em andamento",
         "logo": "assets/images/educations/education/impacta.png",
-        "description": "Bacharelado na area de tecnologia com foco na evolução em engenharia e arquitetura de sistemas"
+        "description": "Bacharelado com foco em engenharia de software, arquitetura de sistemas e evolução profissional na área de tecnologia."
     },
     {
         "id": 2,
@@ -19,6 +19,6 @@
         "endDate": "2024",
         "status": "Concluído",
         "logo": "assets/images/educations/education/fmu.jpg",
-        "description": "Tecnólogo focado na preparação de profissionais para atuação com análise e desenvolvimento."
-    }    
+        "description": "Tecnólogo focado na preparação para análise, desenvolvimento e manutenção de sistemas."
+    }
 ]

@@ -1,81 +1,51 @@
 [
     {
         "id": 1,
-        "company": "Freelancer",
-        "role": "Desenvolvedor Web Java",
+        "company": "Moldlab3D",
+        "role": "Desenvolvedor Full Stack Java / Angular | Cofundador",
         "startDate": "01/2026",
         "endDate": "Atual",
-        "description": "Desenvolvimento de sistemas backend utilizando Java e Spring Boot, com foco em regras de negócio, APIs REST e organização arquitetural.",
+        "description": "Desenvolvimento e evolução de um ERP próprio para gestão integrada de operações de impressão 3D, com foco em domínio de negócio, segurança, qualidade e implantação contínua.",
         "activities": [
-            "Desenvolvimento de APIs REST com Spring Boot",
-            "Modelagem e integração com bancos de dados",
-            "Implementação de regras de negócio",
-            "Aplicação de boas práticas de desenvolvimento e arquitetura",
-            "Desenvolvimento de portfólios e interfaces web com HTML, CSS e JavaScript"
+            "Desenvolvimento e evolução de ERP para controle de estoque, filamentos, produção, compras e precificação",
+            "Definição de arquitetura monolítica modular e modelagem de domínio, organizando módulos e responsabilidades",
+            "Desenvolvimento de APIs REST e regras de negócio com Java e Spring Boot",
+            "Implementação de autenticação, autorização e proteção de APIs com Spring Security, JWT e CSRF",
+            "Configuração de ambientes de desenvolvimento, teste e produção com Docker Compose e pipelines CI/CD",
+            "Uso de GitHub Actions e infraestrutura em nuvem para implantação e evolução contínua"
         ],
-        "technologies": [
-            "Java",
-            "Spring Boot",
-            "Spring Security",
-            "PostgreSQL",
-            "MySQL",
-            "Docker",
-            "GitHub Actions",
-            "CI/CD",
-            "HTML",
-            "CSS",
-            "JavaScript"
-        ]
+        "technologies": ["Java", "Spring Boot", "Angular", "TypeScript", "Spring Security", "JWT", "PostgreSQL", "Flyway", "Docker", "Docker Compose", "GitHub Actions", "CI/CD"]
     },
     {
         "id": 2,
-        "company": "Wrapper Sistemas — Grupo GPS",
-        "role": "Desenvolvedor Java",
+        "company": "Wrapper Sistemas - Grupo GPS",
+        "role": "Desenvolvedor Backend Java",
         "startDate": "11/2025",
         "endDate": "12/2025",
-        "description": "Desenvolvimento de soluções em Java integradas a APIs e serviços externos, atuando na construção e integração de sistemas.",
+        "description": "Desenvolvimento de funcionalidades backend integradas a workflows n8n e à API oficial da Meta, apoiando automações, fluxos de comunicação e modernização de sistemas corporativos.",
         "activities": [
-            "Desenvolvimento de aplicações utilizando Java e Spring Boot",
-            "Desenvolvimento e manutenção de aplicações Java EE",
-            "Integração com APIs e serviços externos",
-            "Integração com WhatsApp através da Meta API",
-            "Desenvolvimento de integrações utilizando n8n",
-            "Integração com a plataforma Chatwoot",
+            "Desenvolvimento de funcionalidades integradas a workflows n8n e à API oficial da Meta (WhatsApp Business)",
+            "Implementação de persistência e gerenciamento de mídias recebidas pela plataforma Meta",
+            "Desenvolvimento e entrega de MVP funcional em ambiente produtivo para automações e integrações internas",
+            "Atuação em aplicações Java EE, WildFly e Spring Boot",
             "Trabalho com bancos de dados relacionais e NoSQL"
         ],
-        "technologies": [
-            "Java",
-            "Java EE",
-            "Spring Boot",
-            "WildFly",
-            "PostgreSQL",
-            "MongoDB",
-            "Meta API",
-            "n8n",
-            "Chatwoot"
-        ]
+        "technologies": ["Java", "Java EE", "Spring Boot", "WildFly", "PostgreSQL", "MongoDB", "Meta API", "n8n", "Chatwoot"]
     },
     {
         "id": 3,
         "company": "Freelancer",
-        "role": "Desenvolvedor Java & WordPress",
-        "startDate": "09/2024",
-        "endDate": "Atual",
-        "description": "Desenvolvimento de soluções web, automações e sistemas personalizados utilizando Java, Spring Boot e WordPress.",
+        "role": "Desenvolvedor WordPress",
+        "startDate": "01/2025",
+        "endDate": "11/2025",
+        "description": "Desenvolvimento de presença digital e soluções de e-commerce para profissionais e pequenos negócios, com foco em autoridade, conversão e experiência de compra.",
         "activities": [
-            "Desenvolvimento de aplicações web e sistemas personalizados",
-            "Desenvolvimento de automações utilizando Java",
-            "Desenvolvimento de APIs e soluções backend com Spring Boot",
-            "Desenvolvimento e manutenção de lojas virtuais em WordPress",
-            "Integração de aplicações com bancos de dados relacionais e NoSQL"
+            "Desenvolvimento de sites institucionais, landing pages e one pages",
+            "Implementação de e-commerces utilizando WordPress e WooCommerce",
+            "Configuração de meios de pagamento e cálculo de frete",
+            "Gestão de produtos e personalização da experiência de compra"
         ],
-        "technologies": [
-            "Java",
-            "Spring Boot",
-            "MySQL",
-            "MongoDB",
-            "WordPress"
-        ]
+        "technologies": ["WordPress", "WooCommerce", "HTML", "CSS", "JavaScript"]
     },
     {
         "id": 4,
@@ -83,24 +53,14 @@
         "role": "Analista de Logística",
         "startDate": "07/2021",
         "endDate": "01/2025",
-        "description": "Atuação na área de logística com foco em análise de processos, gestão de indicadores, dados operacionais e planejamento, utilizando ferramentas de BI e sistemas de gestão empresarial.",
+        "description": "Atuação orientada a dados em operações logísticas, com desenvolvimento de dashboards, análise de processos e suporte à tomada de decisões para melhoria operacional.",
         "activities": [
-            "Acompanhamento e análise de operações logísticas e fluxo de materiais",
-            "Criação e acompanhamento de dashboards e KPIs operacionais",
-            "Análise de dados para identificação de desvios e oportunidades de melhoria",
-            "Utilização de Power BI para análise e visualização de indicadores",
-            "Consulta e análise de dados utilizando SQL Server",
-            "Utilização de WMS e ERP TOTVS Protheus para controle e acompanhamento das operações",
-            "Acompanhamento de indicadores relacionados ao processo de S&OP",
-            "Suporte à tomada de decisões com base em dados e indicadores"
+            "Desenvolvimento de dashboards e relatórios estratégicos com Power BI, SQL e Excel Avançado",
+            "Contribuição para aumento de 10% no faturamento e redução de 35% nos atrasos operacionais",
+            "Coordenação interna de equipe de 25 colaboradores, acompanhando metas e indicadores",
+            "Atuação com sistemas corporativos, análise de dados e otimização de processos logísticos",
+            "Elaboração de relatórios gerenciais para S&OP e implementação de soluções de rastreamento logístico"
         ],
-        "technologies": [
-            "Excel",
-            "Power BI",
-            "SQL Server",
-            "WMS",
-            "TOTVS Protheus",
-            "S&OP"
-        ]
+        "technologies": ["Excel Avançado", "Power BI", "SQL", "TOTVS", "WMS", "S&OP"]
     }
 ]
