@@ -1,8 +1,10 @@
+
 import { Component } from '@angular/core';
+import { EducationContent } from '../../components/education-content/education-content';
 
 @Component({
   selector: 'app-education',
-  imports: [],
+  imports: [EducationContent],
   templateUrl: './education.html',
   styleUrl: './education.scss',
 })
