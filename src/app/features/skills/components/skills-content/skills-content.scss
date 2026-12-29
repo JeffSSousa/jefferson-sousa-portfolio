@@ -1,11 +1,12 @@
 
+@use '../../../../../styles/mixins' as shared;
+
 .skills {
   width: 100%;
   padding: 80px 0;
 
   &__container {
-    width: min(100% - 48px, var(--max-width));
-    margin: 0 auto;
+    @include shared.container;
   }
 
   &__header {

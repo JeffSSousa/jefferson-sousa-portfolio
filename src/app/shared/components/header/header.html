@@ -13,10 +13,28 @@
       <a routerLink="/projetos">Projetos</a>
       <a routerLink="/experiencia">Experiência</a>
       <a routerLink="/formacao">Formação</a>
+      <a routerLink="/contato" (click)="closeMenu()">
+        Contato
+      </a>
     </div>
 
     <div class="header__actions">
       <div class="header__language"></div>
+
+      <button
+        type="button"
+        class="header__theme-button"
+        [attr.aria-label]="darkMode() ? 'Ativar modo claro' : 'Ativar modo noturno'"
+        [attr.aria-pressed]="darkMode()"
+        (click)="toggleTheme()"
+      >
+        <i
+          class="bx"
+          [class.bx-sun]="darkMode()"
+          [class.bx-moon]="!darkMode()"
+          aria-hidden="true"
+        ></i>
+      </button>
 
       <a
         href="assets/docs/Jefferson-Sousa-Engenheiro-Software.pdf"
@@ -50,11 +68,26 @@
       <a routerLink="/projects" (click)="closeMenu()">Projetos</a>
       <a routerLink="/experience" (click)="closeMenu()">Experiência</a>
       <a routerLink="/education" (click)="closeMenu()">Formação</a>
-      <a routerLink="/contact" (click)="closeMenu()">Contato</a>
+      <a routerLink="/contato" (click)="closeMenu()">Contato</a>
     </div>
 
     <div class="header__mobile-actions">
       <div class="header__language"></div>
+
+      <button
+        type="button"
+        class="header__theme-button"
+        [attr.aria-label]="darkMode() ? 'Ativar modo claro' : 'Ativar modo noturno'"
+        [attr.aria-pressed]="darkMode()"
+        (click)="toggleTheme()"
+      >
+        <i
+          class="bx"
+          [class.bx-sun]="darkMode()"
+          [class.bx-moon]="!darkMode()"
+          aria-hidden="true"
+        ></i>
+      </button>
 
       <a
         href="assets/docs/Jefferson-Sousa-Engenheiro-Software.pdf"

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { ContactContent } from '../../components/contact-content/contact-content';
 
 @Component({
   selector: 'app-contact',
-  imports: [],
+  imports: [ContactContent],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

@@ -1,5 +1,6 @@
 
-import { Component, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, Renderer2, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -9,7 +10,11 @@ import { RouterLink } from '@angular/router';
   styleUrl: './header.scss',
 })
 export class Header {
+  private readonly document = inject(DOCUMENT);
+  private readonly renderer = inject(Renderer2);
+
   protected readonly menuOpen = signal(false);
+  protected readonly darkMode = signal(false);
 
   protected toggleMenu(): void {
     this.menuOpen.update((open) => !open);
@@ -17,5 +22,23 @@ export class Header {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  protected toggleTheme(): void {
+    this.darkMode.update((isDark) => {
+      const nextTheme = !isDark;
+
+      if (nextTheme) {
+        this.renderer.setAttribute(
+          this.document.documentElement,
+          'data-theme',
+          'dark',
+        );
+      } else {
+        this.renderer.removeAttribute(this.document.documentElement, 'data-theme');
+      }
+
+      return nextTheme;
+    });
   }
 }

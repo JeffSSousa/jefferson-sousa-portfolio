@@ -1,4 +1,6 @@
 
+@use '../../../../../styles/mixins' as shared;
+
 /* ========================================
    EXPERIENCE
 ======================================== */
@@ -9,8 +11,7 @@
 }
 
 .experience__container {
-  width: min(100% - 48px, var(--max-width));
-  margin: 0 auto;
+  @include shared.container;
 }
 
 .experience__header {
@@ -192,10 +193,6 @@
 @media (max-width: 700px) {
   .experience {
     padding: 96px 0;
-  }
-
-  .experience__container {
-    width: min(100% - 32px, var(--max-width));
   }
 
   .experience__title {

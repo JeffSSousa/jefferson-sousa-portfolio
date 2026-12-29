@@ -1,0 +1,71 @@
+<section class="contact">
+  <div class="contact__container">
+    <div class="contact__content">
+      <p class="contact__label">Contato</p>
+
+      <h2 class="contact__title">Vamos conversar?</h2>
+
+      <p class="contact__description">
+        Estou aberto a oportunidades, projetos e conexões profissionais.
+      </p>
+
+      <div class="contact__options">
+        <div class="contact__option">
+          <span class="contact__option-label">WhatsApp</span>
+
+          <a
+            href="https://wa.me/5511992299032"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact__whatsapp"
+          >
+            <i class="bx bxl-whatsapp" aria-hidden="true"></i>
+            <span>Falar pelo WhatsApp</span>
+          </a>
+        </div>
+
+        <div class="contact__option">
+          <span class="contact__option-label">E-mail</span>
+
+          <div class="contact__email">
+            <span class="contact__email-address">{{ email }}</span>
+
+            <button
+              type="button"
+              class="contact__copy-button"
+              [attr.aria-label]="emailCopied() ? 'E-mail copiado' : 'Copiar e-mail'"
+              (click)="copyEmail()"
+            >
+              <i
+                class="bx"
+                [class.bx-check]="emailCopied()"
+                [class.bx-copy]="!emailCopied()"
+                aria-hidden="true"
+              ></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__social">
+        <a
+          href="https://www.linkedin.com/in/jefferson-sousa-8b93a81a2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          <i class="bx bxl-linkedin" aria-hidden="true"></i>
+        </a>
+
+        <a
+          href="https://github.com/JeffSSousa"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
+          <i class="bx bxl-github" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

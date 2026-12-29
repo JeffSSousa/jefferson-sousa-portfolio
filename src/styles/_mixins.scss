@@ -1,0 +1,8 @@
+@mixin container($mobile-breakpoint: 700px) {
+  width: min(100% - 48px, var(--max-width));
+  margin: 0 auto;
+
+  @media (max-width: $mobile-breakpoint) {
+    width: min(100% - 32px, var(--max-width));
+  }
+}

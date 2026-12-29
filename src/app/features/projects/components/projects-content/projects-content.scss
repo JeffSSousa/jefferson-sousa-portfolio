@@ -1,4 +1,6 @@
 
+@use '../../../../../styles/mixins' as shared;
+
 /* ========================================
    PROJECTS
 ======================================== */
@@ -8,8 +10,7 @@
 }
 
 .projects__container {
-  width: min(100% - 48px, var(--max-width));
-  margin: 0 auto;
+  @include shared.container;
 }
 
 .projects__header {
@@ -415,10 +416,6 @@
 @media (max-width: 700px) {
   .projects {
     padding: 96px 0;
-  }
-
-  .projects__container {
-    width: min(100% - 32px, var(--max-width));
   }
 
   .projects__title {
