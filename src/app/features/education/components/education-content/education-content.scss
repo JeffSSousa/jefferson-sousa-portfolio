@@ -2,6 +2,8 @@
 @use '../../../../../styles/mixins' as shared;
 
 .education {
+  
+  background-color: var(--surface);
   padding: 120px 0;
 
   &__container {

@@ -5,6 +5,8 @@
 
 .hero {
   position: relative;
+  
+  background-color: var(--surface);
 
   width: 100%;
   min-height: calc(100vh - 72px);
@@ -18,39 +20,6 @@
   overflow: hidden;
 }
 
-.hero::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background-image: url("../../../../../../public/assets/images/setup.jpeg");
-  background-size: cover;
-  background-position: center;
-
-  filter: blur(1px);
-  opacity: 0.5;
-
-  z-index: 0;
-}
-
-.hero::after {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(
-      90deg,
-      var(--background) 0%,
-      rgba(248, 248, 246, 0.70) 35%,
-      rgba(248, 248, 246, 0.50) 65%,
-      rgba(248, 248, 246, 0.30) 100%
-    );
-
-  z-index: 1;
-}
 
 
 /* ========================================
