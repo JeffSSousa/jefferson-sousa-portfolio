@@ -1,0 +1,217 @@
+
+<section class="projects">
+  <div class="projects__container">
+
+    <div class="projects__header">
+      <p class="projects__label">Projetos</p>
+
+      <h2 class="projects__title">
+        Sistemas que desenvolvi na prática.
+      </h2>
+
+      <p class="projects__description">
+        Projetos desenvolvidos para aplicar conceitos de backend,
+        arquitetura, segurança, testes e engenharia de software.
+      </p>
+    </div>
+
+    <div
+      class="projects__categories"
+      role="tablist"
+      aria-label="Categorias de projetos"
+    >
+      <button
+        type="button"
+        class="projects__category"
+        [class.active]="activeCategory() === null"
+        [attr.aria-selected]="activeCategory() === null"
+        role="tab"
+        (click)="selectCategory(null)"
+      >
+        Todos
+      </button>
+
+      @for (category of categories(); track category.id) {
+        <button
+          type="button"
+          class="projects__category"
+          [class.active]="activeCategory() === category.id"
+          [attr.aria-selected]="activeCategory() === category.id"
+          role="tab"
+          (click)="selectCategory(category.id)"
+        >
+          {{ category.name }}
+        </button>
+      }
+    </div>
+
+    <div class="projects__content" role="tabpanel">
+      @for (project of filteredProjects(); track project.id) {
+        <article class="projects__card">
+
+          <div class="projects__card-cover">
+            <img
+              [src]="project.cover.startsWith('/') ? project.cover : '/' + project.cover"
+              [alt]="'Imagem do projeto ' + project.name"
+            />
+          </div>
+
+          <div class="projects__card-body">
+            <h3 class="projects__card-title">
+              {{ project.name }}
+            </h3>
+
+            <p class="projects__card-description">
+              {{ project.shortDescription }}
+            </p>
+
+            <div class="projects__card-technologies">
+              @for (technology of project.technologies; track technology) {
+                <span class="projects__technology">
+                  {{ technology }}
+                </span>
+              }
+            </div>
+
+            <div class="projects__card-footer">
+              <button
+                type="button"
+                class="projects__details-button"
+                (click)="openProjectModal(project)"
+              >
+                Ver detalhes
+              </button>
+
+              <div class="projects__card-links">
+                @if (project.github) {
+                  <a
+                    [href]="project.github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Repositório GitHub"
+                  >
+                    GitHub
+                  </a>
+                }
+
+                @if (project.demo) {
+                  <a
+                    [href]="project.demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Demonstração do projeto"
+                  >
+                    Demo
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+
+        </article>
+      }
+    </div>
+
+  </div>
+
+  @if (selectedProject(); as project) {
+    <div
+      class="projects__modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="projects-modal-title"
+    >
+      <div
+        class="projects__modal-overlay"
+        (click)="closeProjectModal()"
+      ></div>
+
+      <div class="projects__modal-content">
+
+        <button
+          type="button"
+          class="projects__modal-close"
+          aria-label="Fechar detalhes do projeto"
+          (click)="closeProjectModal()"
+        >
+          ×
+        </button>
+
+        <div class="projects__modal-body">
+
+          <h2 id="projects-modal-title">
+            {{ project.name }}
+          </h2>
+
+          <section>
+            <h3>Problema</h3>
+            <p>{{ project.problem }}</p>
+          </section>
+
+          <section>
+            <h3>Solução</h3>
+            <p>{{ project.solution }}</p>
+          </section>
+
+          <section>
+            <h3>Arquitetura</h3>
+            <p>{{ project.architecture }}</p>
+          </section>
+
+          <section>
+            <h3>Decisões técnicas</h3>
+
+            <ul>
+              @for (decision of project.decisions; track decision) {
+                <li>{{ decision }}</li>
+              }
+            </ul>
+          </section>
+
+          <section>
+            <h3>Desafios</h3>
+
+            <ul>
+              @for (challenge of project.challenges; track challenge) {
+                <li>{{ challenge }}</li>
+              }
+            </ul>
+          </section>
+
+          <section>
+            <h3>Resultado</h3>
+            <p>{{ project.result }}</p>
+          </section>
+
+          @if (project.github || project.demo) {
+            <div class="projects__modal-links">
+
+              @if (project.github) {
+                <a
+                  [href]="project.github"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              }
+
+              @if (project.demo) {
+                <a
+                  [href]="project.demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Acessar demonstração
+                </a>
+              }
+
+            </div>
+          }
+
+        </div>
+      </div>
+    </div>
+  }
+
+</section>
