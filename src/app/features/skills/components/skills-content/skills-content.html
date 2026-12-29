@@ -1,0 +1,125 @@
+
+<section class="skills">
+  <div class="skills__container">
+
+    <header class="skills__header">
+      <p class="skills__eyebrow">CONHECIMENTOS</p>
+
+      <h1 class="skills__title">
+        Tecnologias que utilizo
+      </h1>
+
+      <p class="skills__description">
+        Conhecimentos e tecnologias presentes na minha jornada
+        de desenvolvimento de software.
+      </p>
+    </header>
+
+    <div class="skills__categories">
+
+      @for (category of categories(); track category.id) {
+        <article
+          class="skills__category"
+          [class.skills__category--expanded]="expandedCategory() === category.id"
+        >
+
+          <button
+            class="skills__category-trigger"
+            type="button"
+            [attr.aria-expanded]="expandedCategory() === category.id"
+            (click)="toggleCategory(category.id)"
+          >
+            <span>{{ category.name }}</span>
+
+            <span class="skills__category-line"></span>
+
+            <span class="skills__category-arrow" aria-hidden="true">
+              {{ expandedCategory() === category.id ? '−' : '+' }}
+            </span>
+          </button>
+
+          @if (expandedCategory() === category.id) {
+            <div class="skills__category-content">
+
+              <div class="skills__grid">
+
+                @for (skill of category.skills; track skill.id) {
+                  <article
+                    class="skills__card"
+                    [class.skills__card--expanded]="expandedSkill() === skill.id"
+                  >
+
+                    <button
+                      class="skills__card-trigger"
+                      type="button"
+                      [attr.aria-expanded]="expandedSkill() === skill.id"
+                      (click)="toggleSkill(skill.id)"
+                    >
+                      <span>{{ skill.name }}</span>
+
+                      <span class="skills__card-arrow" aria-hidden="true">
+                        {{ expandedSkill() === skill.id ? '−' : '+' }}
+                      </span>
+                    </button>
+
+                    @if (expandedSkill() === skill.id) {
+                      <div class="skills__card-content">
+
+                        @if (skill.description) {
+                          <p class="skills__card-description">
+                            {{ skill.description }}
+                          </p>
+                        }
+
+                        @if (skill.experience) {
+                          <div class="skills__card-experience">
+                            <h3>Minha experiência</h3>
+                            <p>{{ skill.experience }}</p>
+                          </div>
+                        }
+
+                        @if (skill.relatedTechnologies?.length) {
+                          <div class="skills__card-related">
+                            <h3>Tecnologias relacionadas</h3>
+
+                            <div class="skills__tags">
+                              @for (
+                                technology of skill.relatedTechnologies;
+                                track technology
+                              ) {
+                                <span class="skills__tag">
+                                  {{ technology }}
+                                </span>
+                              }
+                            </div>
+                          </div>
+                        }
+
+                        @if (
+                          !skill.description &&
+                          !skill.experience &&
+                          !skill.relatedTechnologies?.length
+                        ) {
+                          <p class="skills__card-description">
+                            Informações em construção.
+                          </p>
+                        }
+
+                      </div>
+                    }
+
+                  </article>
+                }
+
+              </div>
+
+            </div>
+          }
+
+        </article>
+      }
+
+    </div>
+
+  </div>
+</section>

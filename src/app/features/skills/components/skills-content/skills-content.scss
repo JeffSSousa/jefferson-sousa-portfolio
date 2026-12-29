@@ -1,0 +1,263 @@
+
+.skills {
+  width: 100%;
+  padding: 80px 0;
+
+  &__container {
+    width: min(100% - 48px, var(--max-width));
+    margin: 0 auto;
+  }
+
+  &__header {
+    margin-bottom: 36px;
+  }
+
+  &__eyebrow {
+    color: var(--primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    color: var(--text-primary);
+    font-size: var(--title-size);
+    margin-bottom: 10px;
+  }
+
+  &__description {
+    color: var(--text-secondary);
+    font-size: var(--text-size);
+    line-height: 1.5;
+    max-width: 550px;
+  }
+
+  // Categories
+
+  &__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__category {
+    width: 100%;
+  }
+
+  &__category-trigger {
+    width: 100%;
+    padding: 12px 0;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+
+    &:hover {
+      color: var(--primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
+    }
+  }
+
+  &__category-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    transition: background 0.2s ease;
+  }
+
+  &__category-arrow {
+    color: var(--primary);
+    font-size: 1.2rem;
+    font-weight: 400;
+    width: 20px;
+    text-align: center;
+  }
+
+  &__category--expanded {
+    .skills__category-line {
+      background: var(--primary);
+    }
+  }
+
+  &__category-content {
+    padding: 12px 0 0;
+    animation: skillFade 0.2s ease;
+  }
+
+  // Skills grid
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+
+  &__card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    overflow: hidden;
+
+    transition: border-color 0.2s ease;
+
+    &:hover,
+    &--expanded {
+      border-color: var(--primary);
+    }
+  }
+
+  &__card-trigger {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+
+    &:hover {
+      color: var(--primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+    }
+  }
+
+  &__card-arrow {
+    color: var(--primary);
+    font-size: 1rem;
+  }
+
+  // Expanded skill content
+
+  &__card-content {
+    padding: 0 12px 14px;
+    animation: skillFade 0.2s ease;
+  }
+
+  &__card-description {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  &__card-experience,
+  &__card-related {
+    margin-top: 14px;
+
+    h3 {
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+  }
+
+  &__card-experience p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__tag {
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+}
+
+// Animation
+
+@keyframes skillFade {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+
+@media (max-width: 1100px) {
+  .skills {
+    &__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .skills {
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .skills {
+    padding: 60px 0;
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__category-trigger {
+      padding: 10px 0;
+      font-size: 0.92rem;
+    }
+
+    &__category-content {
+      padding: 10px 0 0;
+    }
+
+    &__card-trigger {
+      min-height: 42px;
+    }
+  }
+}

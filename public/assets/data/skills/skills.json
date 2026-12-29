@@ -1,43 +1,331 @@
+
 [
-    { "id": 1, "name": "Java", "icon": "java", "categoryId": 1 },
-    { "id": 2, "name": "JavaScript", "icon": "javascript", "categoryId": 1 },
-    { "id": 3, "name": "TypeScript", "icon": "typescript", "categoryId": 1 },
-    { "id": 4, "name": "Angular", "icon": "angular", "categoryId": 1 },
-    { "id": 5, "name": "HTML", "icon": "html", "categoryId": 1 },
-    { "id": 6, "name": "CSS", "icon": "css", "categoryId": 1 },
-    { "id": 7, "name": "Spring Boot", "icon": "spring-boot", "categoryId": 1 },
-    { "id": 8, "name": "Spring Data JPA", "icon": "spring-data-jpa", "categoryId": 1 },
-    { "id": 10, "name": "Apache Kafka", "icon": "kafka", "categoryId": 2 },
-    { "id": 11, "name": "Spring Security", "icon": "spring-security", "categoryId": 2 },
-    { "id": 12, "name": "JWT", "icon": "jwt", "categoryId": 2 },
-    { "id": 13, "name": "OAuth2", "icon": "oauth2", "categoryId": 2 },
-    { "id": 14, "name": "MySQL", "icon": "mysql", "categoryId": 3 },
-    { "id": 15, "name": "PostgreSQL", "icon": "postgresql", "categoryId": 3 },
-    { "id": 16, "name": "MongoDB", "icon": "mongodb", "categoryId": 3 },
-    { "id": 17, "name": "Flyway", "icon": "flyway", "categoryId": 3 },
-    { "id": 18, "name": "JUnit 5", "icon": "junit", "categoryId": 4 },
-    { "id": 19, "name": "Mockito", "icon": "mockito", "categoryId": 4 },
-    { "id": 21, "name": "Amazon Web Services", "icon": "aws", "categoryId": 5 },
-    { "id": 22, "name": "Docker", "icon": "docker", "categoryId": 5 },
-    { "id": 23, "name": "Docker Compose", "icon": "docker", "categoryId": 5 },
-    { "id": 24, "name": "GitHub Actions", "icon": "github-actions", "categoryId": 5 },
-    { "id": 25, "name": "CI/CD", "icon": "config", "categoryId": 5 },
-    { "id": 26, "name": "Cloudflare Pages", "icon": "cloudflare-pages", "categoryId": 5 },
-    { "id": 27, "name": "Render", "icon": "render", "categoryId": 5 },
-    { "id": 28, "name": "Neon", "icon": "neon", "categoryId": 5 },
-    { "id": 29, "name": "Git", "icon": "git", "categoryId": 6 },
-    { "id": 30, "name": "GitLab", "icon": "config", "categoryId": 6 },
-    { "id": 31, "name": "Maven", "icon": "maven", "categoryId": 6 },
-    { "id": 32, "name": "Swagger / OpenAPI", "icon": "swagger", "categoryId": 6 },
-    { "id": 33, "name": "Postman", "icon": "postman", "categoryId": 6 },
-    { "id": 34, "name": "n8n", "icon": "config", "categoryId": 6 },
-    { "id": 35, "name": "MapStruct", "icon": "config", "categoryId": 6 },
-    { "id": 36, "name": "Clean Code", "icon": "config", "categoryId": 7 },
-    { "id": 37, "name": "SOLID", "icon": "config", "categoryId": 7 },
-    { "id": 38, "name": "Design Patterns", "icon": "config", "categoryId": 7 },
-    { "id": 39, "name": "Microsserviços", "icon": "config", "categoryId": 7 },
-    { "id": 40, "name": "Monólito Modular", "icon": "config", "categoryId": 7 },
-    { "id": 41, "name": "Arquitetura Orientada a Eventos", "icon": "config", "categoryId": 7 },
-    { "id": 42, "name": "Package-by-Feature", "icon": "config", "categoryId": 7 },
-    { "id": 43, "name": "MVC", "icon": "config", "categoryId": 7 }
+  {
+    "id": 1,
+    "name": "Java",
+    "categoryId": 1,
+    "description": "Linguagem de programação orientada a objetos utilizada no desenvolvimento de aplicações backend, APIs e sistemas corporativos.",
+    "experience": "Principal linguagem de desenvolvimento, aplicada em APIs REST, regras de negócio e sistemas como o ERP Moldlab3D e o Fluxo.",
+    "relatedTechnologies": ["Spring Boot", "Spring Data JPA", "Hibernate", "Maven"]
+  },
+  {
+    "id": 2,
+    "name": "JavaScript",
+    "categoryId": 1,
+    "description": "Linguagem de programação utilizada no desenvolvimento de aplicações web interativas e funcionalidades executadas no navegador.",
+    "experience": "Aplicado no desenvolvimento de sites, landing pages e funcionalidades interativas para aplicações web.",
+    "relatedTechnologies": ["TypeScript", "HTML", "CSS", "Angular"]
+  },
+  {
+    "id": 3,
+    "name": "TypeScript",
+    "categoryId": 1,
+    "description": "Superset do JavaScript que adiciona tipagem estática e recursos que favorecem a organização e manutenção de aplicações.",
+    "experience": "Utilizado no desenvolvimento frontend com Angular, trabalhando com interfaces, tipagem e componentes.",
+    "relatedTechnologies": ["JavaScript", "Angular", "HTML", "CSS"]
+  },
+  {
+    "id": 4,
+    "name": "Angular",
+    "categoryId": 1,
+    "description": "Framework frontend baseado em TypeScript para construção de aplicações web estruturadas e componentizadas.",
+    "experience": "Aplicado no desenvolvimento do ERP Moldlab3D e na reconstrução do meu portfólio.",
+    "relatedTechnologies": ["TypeScript", "JavaScript", "HTML", "CSS"]
+  },
+  {
+    "id": 5,
+    "name": "HTML",
+    "categoryId": 1,
+    "description": "Linguagem de marcação utilizada para estruturar o conteúdo e os elementos de aplicações e páginas web.",
+    "experience": "Utilizado na construção de sites institucionais, landing pages, e-commerces e interfaces web.",
+    "relatedTechnologies": ["CSS", "JavaScript", "TypeScript", "Angular"]
+  },
+  {
+    "id": 6,
+    "name": "CSS",
+    "categoryId": 1,
+    "description": "Linguagem de estilos utilizada para definir apresentação visual, responsividade e experiência de interfaces web.",
+    "experience": "Aplicado na criação de layouts responsivos e personalização visual de sites e aplicações web.",
+    "relatedTechnologies": ["HTML", "JavaScript", "TypeScript", "Angular"]
+  },
+  {
+    "id": 7,
+    "name": "Spring Boot",
+    "categoryId": 1,
+    "description": "Framework Java utilizado para desenvolver aplicações backend, APIs REST e serviços com configuração simplificada.",
+    "experience": "Utilizado no desenvolvimento de APIs REST e regras de negócio do ERP Moldlab3D e do projeto Fluxo.",
+    "relatedTechnologies": ["Java", "Spring Data JPA", "Spring Security", "JUnit 5"]
+  },
+  {
+    "id": 8,
+    "name": "Spring Data JPA",
+    "categoryId": 1,
+    "description": "Módulo do ecossistema Spring que simplifica o acesso e a persistência de dados utilizando JPA.",
+    "experience": "Aplicado na persistência de dados, mapeamento de entidades e operações com bancos relacionais.",
+    "relatedTechnologies": ["Java", "Spring Boot", "PostgreSQL", "MySQL"]
+  },
+  {
+    "id": 10,
+    "name": "Apache Kafka",
+    "categoryId": 2,
+    "description": "Plataforma distribuída de mensageria e streaming de eventos utilizada para comunicação assíncrona entre aplicações.",
+    "experience": "Conhecimentos práticos desenvolvidos com producers, consumers, tópicos e integração com aplicações Java.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Arquitetura Orientada a Eventos", "Docker"]
+  },
+  {
+    "id": 11,
+    "name": "Spring Security",
+    "categoryId": 2,
+    "description": "Framework de segurança do ecossistema Spring utilizado para autenticação, autorização e proteção de aplicações.",
+    "experience": "Utilizado na implementação de autenticação e autorização em aplicações backend, como o ERP Moldlab3D e o Fluxo.",
+    "relatedTechnologies": ["Java", "Spring Boot", "JWT", "OAuth2"]
+  },
+  {
+    "id": 12,
+    "name": "JWT",
+    "categoryId": 2,
+    "description": "Padrão de tokens utilizado para representar informações e viabilizar autenticação entre aplicações e serviços.",
+    "experience": "Aplicado na autenticação de usuários e controle de acesso em aplicações com Spring Security.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Spring Security", "OAuth2"]
+  },
+  {
+    "id": 13,
+    "name": "OAuth2",
+    "categoryId": 2,
+    "description": "Protocolo de autorização que permite conceder acesso controlado a recursos protegidos entre aplicações.",
+    "experience": "Conhecimentos aplicados aos estudos de segurança e integração com aplicações Spring Boot.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Spring Security", "JWT"]
+  },
+  {
+    "id": 14,
+    "name": "MySQL",
+    "categoryId": 3,
+    "description": "Sistema gerenciador de banco de dados relacional utilizado para armazenar e consultar informações estruturadas.",
+    "experience": "Conhecimentos em modelagem relacional, consultas SQL e utilização em aplicações.",
+    "relatedTechnologies": ["SQL", "Java", "Spring Data JPA", "PostgreSQL"]
+  },
+  {
+    "id": 15,
+    "name": "PostgreSQL",
+    "categoryId": 3,
+    "description": "Banco de dados relacional utilizado para persistência de informações, consultas complexas e aplicações transacionais.",
+    "experience": "Banco de dados utilizado nos projetos ERP Moldlab3D e Fluxo, incluindo modelagem e persistência de dados.",
+    "relatedTechnologies": ["SQL", "Java", "Spring Data JPA", "Flyway"]
+  },
+  {
+    "id": 16,
+    "name": "MongoDB",
+    "categoryId": 3,
+    "description": "Banco de dados NoSQL orientado a documentos, utilizado para armazenar informações em estruturas flexíveis.",
+    "experience": "Utilizado na Wrapper Sistemas em uma solução Java para gerenciamento e persistência de mídias.",
+    "relatedTechnologies": ["Java", "Spring Boot", "PostgreSQL"]
+  },
+  {
+    "id": 17,
+    "name": "Flyway",
+    "categoryId": 3,
+    "description": "Ferramenta de versionamento e gerenciamento de alterações em estruturas de bancos de dados.",
+    "experience": "Utilizado no versionamento e gerenciamento do schema de bancos de dados em projetos Java.",
+    "relatedTechnologies": ["Java", "Spring Boot", "PostgreSQL", "SQL"]
+  },
+  {
+    "id": 18,
+    "name": "JUnit 5",
+    "categoryId": 4,
+    "description": "Framework de testes para aplicações Java, utilizado principalmente na criação e execução de testes automatizados.",
+    "experience": "Aplicado na criação de testes automatizados para validar regras de negócio e comportamentos de aplicações Java.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Mockito"]
+  },
+  {
+    "id": 19,
+    "name": "Mockito",
+    "categoryId": 4,
+    "description": "Framework de simulação de dependências utilizado para isolar componentes durante a execução de testes automatizados.",
+    "experience": "Utilizado com JUnit 5 para simular dependências e realizar testes unitários em aplicações Java.",
+    "relatedTechnologies": ["Java", "JUnit 5", "Spring Boot"]
+  },
+  {
+    "id": 21,
+    "name": "Amazon Web Services",
+    "categoryId": 5,
+    "description": "Plataforma de computação em nuvem que oferece serviços de infraestrutura, armazenamento, segurança e processamento.",
+    "experience": "Certificado AWS Cloud Practitioner, com conhecimentos em serviços como EC2, S3 e IAM.",
+    "relatedTechnologies": ["Docker", "Docker Compose", "CI/CD", "GitHub Actions"]
+  },
+  {
+    "id": 22,
+    "name": "Docker",
+    "categoryId": 5,
+    "description": "Plataforma de conteinerização utilizada para empacotar aplicações e suas dependências em ambientes reproduzíveis.",
+    "experience": "Utilizado para conteinerização de aplicações e padronização de ambientes de desenvolvimento e produção.",
+    "relatedTechnologies": ["Docker Compose", "Spring Boot", "CI/CD", "Amazon Web Services"]
+  },
+  {
+    "id": 23,
+    "name": "Docker Compose",
+    "categoryId": 5,
+    "description": "Ferramenta utilizada para definir e executar ambientes compostos por múltiplos containers a partir de arquivos de configuração.",
+    "experience": "Aplicado na configuração de ambientes com aplicações, bancos de dados e serviços de infraestrutura.",
+    "relatedTechnologies": ["Docker", "PostgreSQL", "MongoDB", "Apache Kafka"]
+  },
+  {
+    "id": 24,
+    "name": "GitHub Actions",
+    "categoryId": 5,
+    "description": "Plataforma de automação integrada ao GitHub utilizada para executar workflows de integração e entrega contínua.",
+    "experience": "Utilizado na criação de pipelines para automatizar build, validação e implantação de aplicações.",
+    "relatedTechnologies": ["Git", "Docker", "Docker Compose", "CI/CD"]
+  },
+  {
+    "id": 25,
+    "name": "CI/CD",
+    "categoryId": 5,
+    "description": "Prática de automação de integração, validação e entrega de software, contribuindo para processos de desenvolvimento mais consistentes.",
+    "experience": "Aplicado na automação de processos de build e implantação do ERP Moldlab3D.",
+    "relatedTechnologies": ["GitHub Actions", "Docker", "Docker Compose", "Git"]
+  },
+  {
+    "id": 26,
+    "name": "Cloudflare Pages",
+    "categoryId": 5,
+    "description": "Plataforma de hospedagem e publicação de aplicações frontend e sites estáticos com distribuição global.",
+    "experience": "Conhecimentos em publicação e hospedagem de aplicações frontend e sites estáticos.",
+    "relatedTechnologies": ["HTML", "CSS", "JavaScript", "CI/CD"]
+  },
+  {
+    "id": 27,
+    "name": "Render",
+    "categoryId": 5,
+    "description": "Plataforma de hospedagem em nuvem utilizada para disponibilizar aplicações, serviços backend e bancos de dados.",
+    "experience": "Conhecimentos em hospedagem e implantação de aplicações e serviços backend em nuvem.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Docker", "PostgreSQL"]
+  },
+  {
+    "id": 28,
+    "name": "Neon",
+    "categoryId": 5,
+    "description": "Plataforma de banco de dados PostgreSQL gerenciado em nuvem, com recursos de provisionamento e escalabilidade.",
+    "experience": "Conhecimentos na utilização de PostgreSQL gerenciado em nuvem para aplicações backend.",
+    "relatedTechnologies": ["PostgreSQL", "SQL", "Spring Boot", "Amazon Web Services"]
+  },
+  {
+    "id": 29,
+    "name": "Git",
+    "categoryId": 6,
+    "description": "Sistema de controle de versão distribuído utilizado para acompanhar alterações e gerenciar o histórico do código-fonte.",
+    "experience": "Utilizado diariamente no versionamento de projetos, gerenciamento de branches e histórico de alterações.",
+    "relatedTechnologies": ["GitLab", "GitHub Actions", "Maven", "CI/CD"]
+  },
+  {
+    "id": 30,
+    "name": "GitLab",
+    "categoryId": 6,
+    "description": "Plataforma de gerenciamento de repositórios Git e colaboração no desenvolvimento de software.",
+    "experience": "Conhecimentos em gerenciamento de repositórios e versionamento de código com GitLab.",
+    "relatedTechnologies": ["Git", "CI/CD", "GitHub Actions"]
+  },
+  {
+    "id": 31,
+    "name": "Maven",
+    "categoryId": 6,
+    "description": "Ferramenta de automação de build e gerenciamento de dependências utilizada no ecossistema Java.",
+    "experience": "Utilizado no gerenciamento de dependências e processos de build de projetos Java.",
+    "relatedTechnologies": ["Java", "Spring Boot", "JUnit 5", "Mockito"]
+  },
+  {
+    "id": 32,
+    "name": "Swagger / OpenAPI",
+    "categoryId": 6,
+    "description": "Especificação e conjunto de ferramentas utilizados para documentar, descrever e facilitar o consumo de APIs REST.",
+    "experience": "Utilizado na documentação de APIs REST e organização dos endpoints do projeto Fluxo.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Postman"]
+  },
+  {
+    "id": 33,
+    "name": "Postman",
+    "categoryId": 6,
+    "description": "Ferramenta utilizada para realizar requisições HTTP, validar endpoints e testar integrações de APIs.",
+    "experience": "Utilizado na validação de endpoints, testes de requisições HTTP e integração de APIs REST.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Swagger / OpenAPI"]
+  },
+  {
+    "id": 34,
+    "name": "n8n",
+    "categoryId": 6,
+    "description": "Plataforma de automação de workflows que permite integrar serviços, APIs e processos por meio de fluxos automatizados.",
+    "experience": "Utilizado na Wrapper Sistemas em integrações entre aplicações Java e a API oficial da Meta.",
+    "relatedTechnologies": ["Java", "Spring Boot", "PostgreSQL", "MongoDB"]
+  },
+  {
+    "id": 35,
+    "name": "MapStruct",
+    "categoryId": 6,
+    "description": "Biblioteca Java utilizada para gerar implementações de mapeamento entre objetos, como entidades e DTOs.",
+    "experience": "Aplicado no projeto Fluxo para mapeamento entre entidades e DTOs.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Maven"]
+  },
+  {
+    "id": 36,
+    "name": "Clean Code",
+    "categoryId": 7,
+    "description": "Conjunto de princípios e práticas voltados à escrita de código legível, organizado, compreensível e de fácil manutenção.",
+    "experience": "Aplicado na organização do código, legibilidade e manutenção das aplicações desenvolvidas.",
+    "relatedTechnologies": ["SOLID", "Design Patterns", "Java", "Package-by-Feature"]
+  },
+  {
+    "id": 37,
+    "name": "SOLID",
+    "categoryId": 7,
+    "description": "Conjunto de cinco princípios de design orientado a objetos que favorecem baixo acoplamento e maior facilidade de manutenção.",
+    "experience": "Aplicado na definição de responsabilidades e organização de classes nas aplicações Java.",
+    "relatedTechnologies": ["Java", "Clean Code", "Design Patterns", "Spring Boot"]
+  },
+  {
+    "id": 38,
+    "name": "Design Patterns",
+    "categoryId": 7,
+    "description": "Padrões reutilizáveis de soluções para problemas recorrentes de design e organização de software.",
+    "experience": "Conhecimentos aplicados ao estudo de soluções reutilizáveis e organização de aplicações.",
+    "relatedTechnologies": ["Java", "SOLID", "Clean Code", "Spring Boot"]
+  },
+  {
+    "id": 39,
+    "name": "Microsserviços",
+    "categoryId": 7,
+    "description": "Estilo arquitetural que organiza aplicações em serviços independentes, com responsabilidades e ciclos de evolução próprios.",
+    "experience": "Conhecimentos em comunicação entre serviços, separação de responsabilidades e arquitetura distribuída.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Apache Kafka", "Docker"]
+  },
+  {
+    "id": 40,
+    "name": "Monólito Modular",
+    "categoryId": 7,
+    "description": "Abordagem arquitetural que organiza uma aplicação monolítica em módulos com responsabilidades bem definidas e baixo acoplamento.",
+    "experience": "Arquitetura definida e aplicada no ERP Moldlab3D e no projeto Fluxo.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Package-by-Feature", "SOLID"]
+  },
+  {
+    "id": 41,
+    "name": "Arquitetura Orientada a Eventos",
+    "categoryId": 7,
+    "description": "Estilo arquitetural baseado na comunicação por eventos, permitindo que componentes e serviços reajam a acontecimentos de forma desacoplada.",
+    "experience": "Conhecimentos práticos desenvolvidos em estudos de comunicação assíncrona com Apache Kafka.",
+    "relatedTechnologies": ["Apache Kafka", "Java", "Spring Boot", "Microsserviços"]
+  },
+  {
+    "id": 42,
+    "name": "Package-by-Feature",
+    "categoryId": 7,
+    "description": "Estratégia de organização de código que agrupa classes e componentes de acordo com funcionalidades e domínios da aplicação.",
+    "experience": "Aplicado na estruturação modular do ERP Moldlab3D e do projeto Fluxo.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Monólito Modular", "Clean Code"]
+  },
+  {
+    "id": 43,
+    "name": "MVC",
+    "categoryId": 7,
+    "description": "Padrão arquitetural que separa responsabilidades entre Model, View e Controller, organizando o fluxo de uma aplicação.",
+    "experience": "Conhecimentos na separação de responsabilidades entre modelos, visões e controladores em aplicações.",
+    "relatedTechnologies": ["Java", "Spring Boot", "Angular", "TypeScript"]
+  }
 ]
