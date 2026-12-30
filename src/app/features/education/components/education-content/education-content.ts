@@ -35,7 +35,7 @@ interface CertificationItem {
   link?: string;
 }
 
-type EducationTab = 'education' | 'courses' | 'certifications';
+type EducationCategory = 'education' | 'courses' | 'certifications';
 
 @Component({
   selector: 'app-education-content',
@@ -46,14 +46,14 @@ type EducationTab = 'education' | 'courses' | 'certifications';
 export class EducationContent implements OnInit {
   private readonly http = inject(HttpClient);
 
-  protected readonly activeTab = signal<EducationTab>('education');
+  protected readonly expandedCategory = signal<EducationCategory | null>(null);
 
   protected readonly education = signal<EducationItem[]>([]);
   protected readonly courses = signal<CourseItem[]>([]);
   protected readonly certifications = signal<CertificationItem[]>([]);
 
   protected readonly tabs = [
-    { id: 'education', name: 'Formação' },
+    { id: 'education', name: 'Formação acadêmica' },
     { id: 'courses', name: 'Cursos' },
     { id: 'certifications', name: 'Certificações' },
   ] as const;
@@ -85,8 +85,10 @@ export class EducationContent implements OnInit {
     });
   }
 
-  protected selectTab(tab: EducationTab): void {
-    this.activeTab.set(tab);
+  protected toggleCategory(categoryId: EducationCategory): void {
+    this.expandedCategory.update((current) =>
+      current === categoryId ? null : categoryId,
+    );
   }
 
   protected getAssetPath(path: string): string {

@@ -16,6 +16,15 @@ interface Particle {
   radius: number;
 }
 
+interface ParticleConfig {
+  connectionDistance: number;
+  particleCount: number;
+  minRadius: number;
+  radiusVariation: number;
+  lineOpacity: number;
+  lineWidth: number;
+}
+
 @Component({
   selector: 'app-hero',
   imports: [RouterLink],
@@ -35,8 +44,39 @@ export class Hero implements AfterViewInit, OnDestroy {
   private height = 0;
   private pixelRatio = 1;
 
-  private readonly connectionDistance = 165;
-  private readonly particleCount = 115;
+  private readonly desktopConfig: ParticleConfig = {
+    connectionDistance: 165,
+    particleCount: 115,
+    minRadius: 1.0,
+    radiusVariation: 1.6,
+    lineOpacity: 0.28,
+    lineWidth: 0.85,
+  };
+
+  private readonly tabletConfig: ParticleConfig = {
+    connectionDistance: 125,
+    particleCount: 70,
+    minRadius: 0.8,
+    radiusVariation: 1.2,
+    lineOpacity: 0.22,
+    lineWidth: 0.7,
+  };
+
+  private readonly mobileConfig: ParticleConfig = {
+    connectionDistance: 100,
+    particleCount: 45,
+    minRadius: 0.7,
+    radiusVariation: 0.8,
+    lineOpacity: 0.16,
+    lineWidth: 0.6,
+  };
+
+  private config = this.desktopConfig;
+
+  private readonly mobileQuery = window.matchMedia('(max-width: 600px)');
+  private readonly tabletQuery = window.matchMedia(
+    '(min-width: 601px) and (max-width: 900px)',
+  );
 
   private readonly reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)',
@@ -49,6 +89,11 @@ export class Hero implements AfterViewInit, OnDestroy {
     if (!context) return;
 
     this.context = context;
+
+    this.updateConfig();
+
+    this.mobileQuery.addEventListener('change', this.handleBreakpointChange);
+    this.tabletQuery.addEventListener('change', this.handleBreakpointChange);
 
     this.resizeObserver = new ResizeObserver(() => {
       this.resizeCanvas();
@@ -69,6 +114,32 @@ export class Hero implements AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     cancelAnimationFrame(this.animationFrameId);
     this.resizeObserver?.disconnect();
+
+    this.mobileQuery.removeEventListener(
+      'change',
+      this.handleBreakpointChange,
+    );
+
+    this.tabletQuery.removeEventListener(
+      'change',
+      this.handleBreakpointChange,
+    );
+  }
+
+  private readonly handleBreakpointChange = (): void => {
+    this.updateConfig();
+    this.createParticles();
+    this.drawFrame(performance.now());
+  };
+
+  private updateConfig(): void {
+    if (this.mobileQuery.matches) {
+      this.config = this.mobileConfig;
+    } else if (this.tabletQuery.matches) {
+      this.config = this.tabletConfig;
+    } else {
+      this.config = this.desktopConfig;
+    }
   }
 
   private resizeCanvas(): void {
@@ -102,13 +173,15 @@ export class Hero implements AfterViewInit, OnDestroy {
   private createParticles(): void {
     this.particles = [];
 
-    for (let i = 0; i < this.particleCount; i++) {
+    for (let i = 0; i < this.config.particleCount; i++) {
       this.particles.push({
         x: Math.random() * this.width,
         y: Math.random() * this.height,
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
-        radius: Math.random() * 1.6 + 1.0,
+        radius:
+          Math.random() * this.config.radiusVariation +
+          this.config.minRadius,
       });
     }
   }
@@ -162,16 +235,19 @@ export class Hero implements AfterViewInit, OnDestroy {
 
         const distance = Math.sqrt(dx * dx + dy * dy);
 
-        if (distance > this.connectionDistance) continue;
+        if (distance > this.config.connectionDistance) continue;
 
-        const opacity = 1 - distance / this.connectionDistance;
+        const opacity = 1 - distance / this.config.connectionDistance;
 
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
 
-        ctx.strokeStyle = `rgba(225, 6, 0, ${opacity * 0.28})`;
-        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = `rgba(225, 6, 0, ${
+          opacity * this.config.lineOpacity
+        })`;
+
+        ctx.lineWidth = this.config.lineWidth;
         ctx.stroke();
 
         this.drawLightPulse(

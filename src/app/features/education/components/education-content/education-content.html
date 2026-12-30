@@ -2,179 +2,192 @@
 <section class="education">
   <div class="education__container">
 
-    <div class="education__header">
-      <p class="education__label">
-        Formação & Desenvolvimento
-      </p>
+    <header class="education__header">
+      <p class="education__eyebrow">FORMAÇÃO</p>
 
-      <h2 class="education__title">
-        Formação e aprendizado contínuo.
-      </h2>
+      <h1 class="education__title">
+        Minha jornada de aprendizado
+      </h1>
 
       <p class="education__description">
-        Minha formação acadêmica e os conhecimentos que venho
-        desenvolvendo ao longo da minha trajetória profissional.
+        Formação acadêmica, cursos e certificações que fazem parte
+        do meu desenvolvimento profissional.
       </p>
-    </div>
+    </header>
 
-    <div
-      class="education__tabs"
-      role="tablist"
-      aria-label="Formação e desenvolvimento"
-    >
+    <div class="education__categories">
+
       @for (tab of tabs; track tab.id) {
-        <button
-          type="button"
-          class="education__tab"
-          [class.active]="activeTab() === tab.id"
-          [attr.aria-selected]="activeTab() === tab.id"
-          [attr.aria-controls]="'education-panel'"
-          [id]="'tab-' + tab.id"
-          role="tab"
-          (click)="selectTab(tab.id)"
+        <article
+          class="education__category"
+          [class.education__category--expanded]="expandedCategory() === tab.id"
         >
-          {{ tab.name }}
-        </button>
-      }
-    </div>
 
-    <div
-      class="education__content"
-      id="education-panel"
-      role="tabpanel"
-      [attr.aria-labelledby]="'tab-' + activeTab()"
-      tabindex="0"
-    >
+          <button
+            class="education__category-trigger"
+            type="button"
+            [attr.aria-expanded]="expandedCategory() === tab.id"
+            (click)="toggleCategory(tab.id)"
+          >
+            <span>{{ tab.name }}</span>
 
-      @if (activeTab() === 'education') {
-        @for (item of education(); track item.id) {
-          <article class="education__card">
+            <span class="education__category-line"></span>
 
-            <div class="education__card-logo">
-              <img
-                [src]="getAssetPath(item.logo)"
-                [alt]="'Logo da ' + item.institution"
-              />
-            </div>
+            <span class="education__category-arrow" aria-hidden="true">
+              {{ expandedCategory() === tab.id ? '−' : '+' }}
+            </span>
+          </button>
 
-            <div class="education__card-content">
+          @if (expandedCategory() === tab.id) {
+            <div class="education__category-content">
 
-              <div class="education__card-header">
-                <span class="education__card-date">
-                  {{ item.startDate }} — {{ item.endDate }}
-                </span>
+              @if (tab.id === 'education') {
+                <div class="education__list">
+                  @for (item of education(); track item.id) {
+                    <article class="education__card">
 
-                <span class="education__card-status">
-                  {{ item.status }}
-                </span>
-              </div>
+                      <div class="education__card-logo">
+                        <img
+                          [src]="getAssetPath(item.logo)"
+                          [alt]="'Logo da ' + item.institution"
+                        />
+                      </div>
 
-              <h3 class="education__card-title">
-                {{ item.course }}
-              </h3>
+                      <div class="education__card-content">
 
-              <p class="education__card-institution">
-                {{ item.degree }} · {{ item.institution }}
-              </p>
+                        <div class="education__card-meta">
+                          <span class="education__card-date">
+                            {{ item.startDate }} — {{ item.endDate }}
+                          </span>
 
-              <p class="education__card-description">
-                {{ item.description }}
-              </p>
+                          <span class="education__card-status">
+                            {{ item.status }}
+                          </span>
+                        </div>
 
-            </div>
-          </article>
-        }
-      }
+                        <h3 class="education__card-title">
+                          {{ item.course }}
+                        </h3>
 
-      @else if (activeTab() === 'courses') {
-        @for (item of courses(); track item.id) {
-          <article class="education__card">
+                        <p class="education__card-institution">
+                          {{ item.degree }} · {{ item.institution }}
+                        </p>
 
-            <div class="education__card-logo">
-              <img
-                [src]="getAssetPath(item.logo)"
-                [alt]="'Logo da ' + item.institution"
-              />
-            </div>
+                        <p class="education__card-description">
+                          {{ item.description }}
+                        </p>
 
-            <div class="education__card-content">
+                      </div>
+                    </article>
+                  }
+                </div>
+              }
 
-              <span class="education__card-date">
-                {{ item.completionDate }}
-              </span>
+              @else if (tab.id === 'courses') {
+                <div class="education__list">
+                  @for (item of courses(); track item.id) {
+                    <article class="education__card">
 
-              <h3 class="education__card-title">
-                {{ item.name }}
-              </h3>
+                      <div class="education__card-logo">
+                        <img
+                          [src]="getAssetPath(item.logo)"
+                          [alt]="'Logo da ' + item.institution"
+                        />
+                      </div>
 
-              <p class="education__card-institution">
-                {{ item.institution }}
-              </p>
+                      <div class="education__card-content">
 
-              <p class="education__card-description">
-                {{ item.description }}
-              </p>
+                        <span class="education__card-date">
+                          {{ item.completionDate }}
+                        </span>
 
-              @if (item.technologies?.length) {
-                <div class="education__card-technologies">
-                  @for (technology of item.technologies; track technology) {
-                    <span>{{ technology }}</span>
+                        <h3 class="education__card-title">
+                          {{ item.name }}
+                        </h3>
+
+                        <p class="education__card-institution">
+                          {{ item.institution }}
+                        </p>
+
+                        <p class="education__card-description">
+                          {{ item.description }}
+                        </p>
+
+                        @if (item.technologies?.length) {
+                          <div class="education__tags">
+                            @for (
+                              technology of item.technologies;
+                              track technology
+                            ) {
+                              <span class="education__tag">
+                                {{ technology }}
+                              </span>
+                            }
+                          </div>
+                        }
+
+                      </div>
+                    </article>
+                  }
+                </div>
+              }
+
+              @else if (tab.id === 'certifications') {
+                <div class="education__list">
+                  @for (item of certifications(); track item.id) {
+                    <article class="education__card">
+
+                      <div class="education__card-logo">
+                        <img
+                          [src]="getAssetPath(item.logo)"
+                          [alt]="'Logo da ' + item.institution"
+                        />
+                      </div>
+
+                      <div class="education__card-content">
+
+                        <span class="education__card-date">
+                          {{ item.date }}
+                        </span>
+
+                        <h3 class="education__card-title">
+                          {{ item.name }}
+                        </h3>
+
+                        <p class="education__card-institution">
+                          {{ item.institution }}
+                        </p>
+
+                        @if (item.credential) {
+                          <p class="education__card-credential">
+                            Credencial: {{ item.credential }}
+                          </p>
+                        }
+
+                        @if (item.link) {
+                          <a
+                            [href]="item.link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="education__card-link"
+                          >
+                            Exibir credencial ↗
+                          </a>
+                        }
+
+                      </div>
+                    </article>
                   }
                 </div>
               }
 
             </div>
-          </article>
-        }
-      }
+          }
 
-      @else if (activeTab() === 'certifications') {
-        @for (item of certifications(); track item.id) {
-          <article class="education__card">
-
-            <div class="education__card-logo">
-              <img
-                [src]="getAssetPath(item.logo)"
-                [alt]="'Logo da ' + item.institution"
-              />
-            </div>
-
-            <div class="education__card-content">
-
-              <span class="education__card-date">
-                {{ item.date }}
-              </span>
-
-              <h3 class="education__card-title">
-                {{ item.name }}
-              </h3>
-
-              <p class="education__card-institution">
-                {{ item.institution }}
-              </p>
-
-              @if (item.credential) {
-                <p class="education__card-credential">
-                  Credencial: {{ item.credential }}
-                </p>
-              }
-
-              @if (item.link) {
-                <a
-                  [href]="item.link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="education__card-link"
-                >
-                  Exibir Credencial
-                </a>
-              }
-
-            </div>
-          </article>
-        }
+        </article>
       }
 
     </div>
+
   </div>
 </section>
