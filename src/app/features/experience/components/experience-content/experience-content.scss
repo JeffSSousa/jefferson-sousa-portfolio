@@ -29,7 +29,7 @@
 
   border-bottom: 1px solid var(--border);
 
-  color: var(--text-secondary);
+  color: var(--primary);
 }
 
 .experience__title {
@@ -183,6 +183,13 @@
     font-size: 11px;
 
     color: var(--text-secondary);
+    transition: ease .2s;
+  }
+
+  span:hover{
+    color: var(--primary);
+    border-color: var(--primary);
+    scale: 1.05;
   }
 }
 

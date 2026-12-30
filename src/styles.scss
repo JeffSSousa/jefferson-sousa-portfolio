@@ -39,18 +39,17 @@ button {
 ======================================== */
 
 :root {
+    --background: #F4F6F8;
+    --surface: #FFFFFF;
 
-    --background: #f8f8f6;
-    --surface: #ffffff;
+    --text-primary: #17202B;
+    --text-secondary: #66717D;
 
-    --text-primary: #171717;
-    --text-secondary: #666666;
+    --border: #DCE2E8;
 
-    --border: #dededb;
-
-    --accent: #1d4ed8;
+    --accent: #0891B2;
     --primary: var(--accent);
-    --header-background: rgba(248, 248, 246, 0.92);
+    --header-background: rgba(244, 246, 248, 0.92);
 
     --max-width: 1200px;
 
@@ -58,23 +57,22 @@ button {
     --text-size: 1rem;
     --content-size: .95rem;
 
-    --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-
+    --box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
 [data-theme='dark'] {
     color-scheme: dark;
 
-    --background: #121212;
-    --surface: #1f1f1f;
+    --background: #080B10;
+    --surface: #151C25;
 
-    --text-primary: #f5f5f5;
-    --text-secondary: #a3a3a3;
+    --text-primary: #F5F7FA;
+    --text-secondary: #A3ADB9;
 
-    --border: #3b3b3b;
+    --border: #293441;
 
-    --accent: #60a5fa;
-    --header-background: rgba(18, 18, 18, 0.92);
+    --accent: #E10600;
+    --header-background: rgba(8, 11, 16, 0.92);
 
     --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }

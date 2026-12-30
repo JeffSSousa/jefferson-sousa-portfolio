@@ -5,7 +5,8 @@
 
 .hero {
   position: relative;
-  
+  isolation: isolate;
+
   background-color: var(--surface);
 
   width: 100%;
@@ -20,7 +21,20 @@
   overflow: hidden;
 }
 
+/* ========================================
+   ANIMATED BACKGROUND
+======================================== */
 
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 1;
+  pointer-events: none;
+}
 
 /* ========================================
    CONTENT
@@ -36,7 +50,6 @@
   margin: 0 auto;
 }
 
-
 /* ========================================
    GREETING
 ======================================== */
@@ -47,7 +60,6 @@
   font-size: 16px;
   color: var(--text-secondary);
 }
-
 
 /* ========================================
    TITLE
@@ -64,7 +76,6 @@
   color: var(--text-primary);
 }
 
-
 /* ========================================
    ROLE
 ======================================== */
@@ -78,7 +89,6 @@
 
   color: var(--text-secondary);
 }
-
 
 /* ========================================
    DESCRIPTION
@@ -95,7 +105,6 @@
   color: var(--text-secondary);
 }
 
-
 /* ========================================
    ACTIONS
 ======================================== */
@@ -106,7 +115,6 @@
 
   gap: 12px;
 }
-
 
 /* ========================================
    BUTTONS
@@ -119,26 +127,25 @@
 
   padding: 11px 18px;
 
-  border: 1px solid var(--text-primary);
+  border: 1px solid transparent;
 
   font-size: 14px;
   font-weight: 500;
 
   transition:
     background-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    transform 0.3s ease;
 }
 
 .hero__button--primary {
-  background-color: var(--text-primary);
-  color: var(--background);
+  background-color: var(--primary);
+  color: #F5F7FA;
 }
 
 .hero__button--primary:hover {
-  background-color: transparent;
-  color: var(--text-primary);
+  transform: translateY(-6px);
 }
-
 
 /* ========================================
    SOCIAL
@@ -170,13 +177,11 @@
   scale: 1.2;
 }
 
-
 /* ========================================
    TABLET / MOBILE
 ======================================== */
 
 @media (max-width: 900px) {
-
   .hero {
     min-height: calc(100vh - 72px);
 
@@ -198,27 +203,13 @@
   .hero__description {
     max-width: 100%;
   }
-
-  .hero::before {
-    inset: -20px;
-
-    background-position: center;
-
-    filter: blur(10px);
-    opacity: 0.15;
-
-    transform: scale(1.05);
-  }
-
 }
-
 
 /* ========================================
    SMALL MOBILE
 ======================================== */
 
 @media (max-width: 480px) {
-
   .hero {
     padding-top: 36px;
   }
@@ -242,9 +233,15 @@
   .hero__button {
     padding: 10px 16px;
   }
+}
 
-  .hero::before {
-    background-position: center center;
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__button,
+  .hero__social a {
+    transition: none;
   }
-
 }

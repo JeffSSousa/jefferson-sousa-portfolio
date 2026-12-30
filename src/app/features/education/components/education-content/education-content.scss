@@ -23,7 +23,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
 
-    color: var(--text-secondary);
+    color: var(--primary);
     border-bottom: 1px solid var(--border);
   }
 
@@ -114,6 +114,7 @@
     transition: all 0.2s ease;
 
     &:hover {
+      border-color: var(--text-primary);
       box-shadow: var(--box-shadow);
       scale: 1.01;
     }
@@ -213,6 +214,13 @@
 
       font-size: 11px;
       color: var(--text-secondary);
+      transition: ease .2s;
+    }
+
+    span:hover{
+      color: var(--primary);
+      border-color: var(--primary);
+      scale: 1.05;
     }
   }
 

@@ -28,9 +28,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--text-secondary);
 
-  color: var(--text-secondary);
+  color: var(--primary);
 }
 
 .projects__title {
@@ -171,6 +171,13 @@
     font-size: 12px;
 
     color: var(--text-secondary);
+    transition: ease .2s;
+  }
+
+  span:hover{
+    color: var(--primary);
+    border-color: var(--primary);
+    scale: 1.05;
   }
 }
 
